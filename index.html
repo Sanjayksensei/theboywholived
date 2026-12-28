@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Black Cat | Mystery</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #080808;
+    --dark: #111111;
+    --grey: #242424;
+    --white: #f5f5f5;
+    --muted: #929292;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+/* Blurred background */
+
+.background {
+    position: fixed;
+    inset: -50px;
+    background:
+        radial-gradient(circle at 20% 20%, #454545 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, #303030 0%, transparent 35%),
+        linear-gradient(135deg, #080808, #202020, #050505);
+    filter: blur(35px);
+    z-index: -2;
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* Main container */
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    padding: 45px;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cat logo */
+
+.cat-logo {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 18px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    font-size: 43px;
+    filter: grayscale(1);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 8vw, 58px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #b8b8b8;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Divider */
+
+.divider {
+    width: 65px;
+    height: 1px;
+    background: #777;
+    margin: 30px auto;
+}
+
+/* Clue image */
+
+.clue-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #aaa;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.image-frame {
+    width: 100%;
+    padding: 10px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.image-frame:hover {
+    border-color: rgba(255,255,255,0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.clue-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Bottom text */
+
+.bottom {
+    margin-top: 28px;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.bottom span {
+    color: #eee;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 9px;
+    color: #666;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* Responsive */
+
+@media (max-width: 550px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    .cat-logo {
+        width: 70px;
+        height: 70px;
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="noise"></div>
+
+<main class="container">
+
+    <div class="cat-logo">🐈‍⬛</div>
+
+    <p class="subtitle">A mysterious little journey</p>
+
+    <h1>The Black Cat</h1>
+
+    <p class="description">
+        Every mystery begins somewhere.
+        Every answer leaves another question.
+        Look closely. Nothing is quite what it seems.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="clue-label">Your next clue awaits</p>
+
+    <!-- ADD YOUR CLUE IMAGE HERE -->
+    <div class="image-frame">
+        <img
+            src="img.png"
+            alt="Mystery Clue"
+            class="clue-image"
+        >
+    </div>
+
+    <p class="bottom">
+        TRUST NOTHING. <span>OBSERVE EVERYTHING.</span>
+    </p>
+
+    <div class="footer">
+        EST. IN MYSTERY · XXVI
+    </div>
+
+</main>
+
+</body>
+</html>
