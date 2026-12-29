@@ -4,246 +4,426 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Black Cat | Mystery</title>
+<title>The Tudor Trap</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=IM+Fell+English:ital@0;1&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --black: #080808;
-    --dark: #111111;
-    --grey: #242424;
-    --white: #f5f5f5;
-    --muted: #929292;
-}
+* { box-sizing:border-box; }
 
 body {
-    min-height: 100vh;
-    background: var(--black);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 35px 20px;
-}
-
-/* Blurred background */
-
-.background {
-    position: fixed;
-    inset: -50px;
+    margin:0;
+    min-height:100vh;
+    color:#e9d8b0;
     background:
-        radial-gradient(circle at 20% 20%, #454545 0%, transparent 35%),
-        radial-gradient(circle at 80% 80%, #303030 0%, transparent 35%),
-        linear-gradient(135deg, #080808, #202020, #050505);
-    filter: blur(35px);
-    z-index: -2;
+      radial-gradient(ellipse at center,#382019 0%,#160d0b 65%,#090606 100%);
+    font-family:'IM Fell English',serif;
+    overflow-x:hidden;
 }
 
-.noise {
-    position: fixed;
-    inset: 0;
-    opacity: 0.06;
-    pointer-events: none;
-    z-index: -1;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+body:before {
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.12;
+    background-image:url("https://www.transparenttextures.com/patterns/black-paper.png");
 }
-
-/* Main container */
 
 .container {
-    width: 100%;
-    max-width: 680px;
-    padding: 45px;
-    background: rgba(255,255,255,0.055);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 24px;
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    box-shadow: 0 25px 80px rgba(0,0,0,0.5);
-    text-align: center;
-    animation: appear 1s ease;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:35px 20px;
+    text-align:center;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.crown {
+    font-size:55px;
+    animation:float 3s ease-in-out infinite;
+    filter:drop-shadow(0 0 15px #bd8a36);
 }
 
-/* Cat logo */
-
-.cat-logo {
-    width: 85px;
-    height: 85px;
-    margin: 0 auto 18px;
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(255,255,255,0.08);
-    font-size: 43px;
-    filter: grayscale(1);
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
+@keyframes float {
+    50% { transform:translateY(-12px) rotate(4deg); }
 }
 
 h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(38px, 8vw, 58px);
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
+    font-family:'Cinzel',serif;
+    font-size:clamp(38px,8vw,76px);
+    letter-spacing:8px;
+    margin:12px 0;
+    color:#d6ae65;
+    text-shadow:3px 4px #4d1010,0 0 25px #a42b20;
 }
 
-.description {
-    color: #b8b8b8;
-    font-size: 13px;
-    line-height: 1.8;
-    max-width: 400px;
-    margin: 0 auto;
+.subtitle {
+    color:#a98a66;
+    letter-spacing:5px;
+    font-size:12px;
 }
 
-/* Divider */
-
-.divider {
-    width: 65px;
-    height: 1px;
-    background: #777;
-    margin: 30px auto;
+.ornament {
+    width:220px;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#c49a50,transparent);
+    margin:25px auto;
 }
 
-/* Clue image */
-
-.clue-label {
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: #aaa;
-    text-transform: uppercase;
-    margin-bottom: 17px;
+.card {
+    width:min(470px,95vw);
+    padding:35px 25px;
+    border:1px solid #8c6939;
+    background:rgba(23,12,10,.88);
+    box-shadow:0 0 50px #000, inset 0 0 30px #3a1710;
+    position:relative;
 }
 
-.image-frame {
-    width: 100%;
-    padding: 10px;
-    background: rgba(0,0,0,0.4);
-    border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 15px;
-    overflow: hidden;
-    transition: 0.4s ease;
+.card:before,.card:after {
+    content:"✦";
+    position:absolute;
+    color:#b88b42;
+    font-size:20px;
+}
+.card:before {top:8px;left:12px}
+.card:after {bottom:8px;right:12px}
+
+.round {
+    color:#b68a48;
+    font-family:'Cinzel',serif;
+    letter-spacing:3px;
+    font-size:12px;
 }
 
-.image-frame:hover {
-    border-color: rgba(255,255,255,0.6);
-    transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+.years {
+    font-family:'Cinzel',serif;
+    font-size:clamp(27px,6vw,40px);
+    margin:30px 0;
+    color:#e9d6ad;
+    text-shadow:0 0 15px #8d281b;
 }
 
-.clue-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 550px;
-    object-fit: contain;
-    border-radius: 8px;
+.years span {
+    color:#a23b30;
+    padding:0 10px;
 }
 
-/* Bottom text */
-
-.bottom {
-    margin-top: 28px;
-    color: #777;
-    font-size: 11px;
-    letter-spacing: 2px;
+input {
+    width:100%;
+    padding:16px;
+    background:#0c0807;
+    border:1px solid #876438;
+    color:#f3d8a0;
+    outline:none;
+    font-family:'IM Fell English',serif;
+    font-size:19px;
+    text-align:center;
+    transition:.3s;
 }
 
-.bottom span {
-    color: #eee;
+input:focus {
+    border-color:#d6ae65;
+    box-shadow:0 0 15px #a56c2c;
 }
 
-.footer {
-    margin-top: 35px;
-    font-size: 9px;
-    color: #666;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+button {
+    margin-top:18px;
+    width:100%;
+    padding:15px;
+    border:1px solid #a37b40;
+    background:#681b19;
+    color:#f1d6a3;
+    font-family:'Cinzel',serif;
+    letter-spacing:3px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
 }
 
-/* Responsive */
-
-@media (max-width: 550px) {
-    .container {
-        padding: 30px 20px;
-    }
-
-    .cat-logo {
-        width: 70px;
-        height: 70px;
-        font-size: 35px;
-    }
+button:hover {
+    background:#a02b22;
+    box-shadow:0 0 20px #9d3024;
+    transform:scale(1.03);
 }
+
+#message {
+    min-height:30px;
+    margin-top:20px;
+    font-size:18px;
+}
+
+.progress {
+    margin-top:25px;
+    color:#92734c;
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+.bar {
+    height:3px;
+    background:#302018;
+    margin-top:12px;
+}
+#fill {
+    height:100%;
+    width:0%;
+    background:#b42d25;
+    transition:width .5s;
+}
+
+.hidden {display:none!important}
+
+/* Henry VIII */
+.king {
+    position:fixed;
+    bottom:-10px;
+    right:25px;
+    font-size:75px;
+    z-index:5;
+    animation:king 4s ease-in-out infinite;
+    filter:drop-shadow(0 0 10px #a55b25);
+    cursor:default;
+}
+
+@keyframes king {
+    0%,100% {transform:translateY(0) rotate(-3deg)}
+    50% {transform:translateY(-15px) rotate(3deg)}
+}
+
+/* Execution scene */
+.execution {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.96);
+    z-index:20;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.execution h2 {
+    font-family:'Cinzel',serif;
+    color:#b72b24;
+    letter-spacing:5px;
+}
+
+.execution .axe {
+    font-size:100px;
+    animation:chop .7s ease-in forwards;
+}
+
+@keyframes chop {
+    0% {transform:translateY(-150px) rotate(-45deg)}
+    70% {transform:translateY(30px) rotate(25deg)}
+    100% {transform:translateY(30px) rotate(0)}
+}
+
+.execution p {color:#b9a17e}
+
+/* Unlock */
+#treasure {
+    width:min(700px,95vw);
+    animation:reveal 2s ease;
+}
+
+#treasure img {
+    display:block;
+    width:100%;
+    max-height:75vh;
+    object-fit:contain;
+    border:3px solid #b68b4c;
+    box-shadow:0 0 50px #b12d24;
+}
+
+@keyframes reveal {
+    from {opacity:0;transform:scale(.5) rotate(-5deg)}
+    to {opacity:1;transform:scale(1) rotate(0)}
+}
+
+.end {
+    color:#d5ad67;
+    font-family:'Cinzel',serif;
+    font-size:25px;
+    margin-bottom:25px;
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="background"></div>
-<div class="noise"></div>
+<div class="container">
 
-<main class="container">
+    <div class="crown">♛</div>
 
-    <div class="cat-logo">🐈‍⬛</div>
+    <h1>THE TUDOR TRAP</h1>
 
-    <p class="subtitle">NEW ROUND</p>
+    <div class="subtitle">THE HOUSE OF TUDOR · 1485–1603</div>
 
-    <h1>The Kerala Story</h1>
+    <div class="ornament"></div>
 
-    <p class="description">
-        BLAH BLAH BLAH 
-    </p>
+    <div class="card" id="game">
 
-    <div class="divider"></div>
+        <div class="round" id="round">ROYAL RECORD · 01 / 17</div>
 
-    <p class="clue-label">THIS IS RETRO WITHOUT ER</p>
+        <div class="years">
+            <span id="birth">1400</span>
+            ✦
+            <span id="death">1461</span>
+        </div>
 
-    <!-- ADD YOUR CLUE IMAGE HERE -->
-    <div class="image-frame">
-        <img
-            src="img.png"
-            alt="Mystery Clue"
-            class="clue-image"
+        <input
+            type="text"
+            id="answer"
+            placeholder="Identify the royal..."
+            autocomplete="off"
+            spellcheck="false"
         >
+
+        <button onclick="checkAnswer()">SUBMIT TO THE CROWN</button>
+
+        <div id="message"></div>
+
+        <div class="progress">
+            ROYAL IDENTIFICATIONS
+            <div class="bar"><div id="fill"></div></div>
+            <p id="count">0 / 17</p>
+        </div>
+
     </div>
 
-    <p class="bottom">
-        TRUST NOTHING. <span>OBSERVE EVERYTHING.</span>
-    </p>
-
-    <div class="footer">
-        HAPPY NEW YEAR BUDDY
+    <div id="treasure" class="hidden">
+        <div class="end">THE CROWN HAS ACCEPTED YOU.</div>
+        <img src="img.png" alt="The hidden Tudor treasure">
     </div>
 
-</main>
+</div>
 
+<div class="king" title="His Majesty Henry VIII">🤴🏻</div>
+
+<div id="execution" class="execution hidden">
+    <div class="axe">🪓</div>
+    <h2>OFF WITH THEIR HEAD!</h2>
+    <p>The Crown does not forgive ignorance.</p>
+</div>
+
+<script>
+
+const royals = [
+    {name:"Owen Tudor",birth:"1400",death:"1461"},
+    {name:"Edmund Tudor",birth:"1430",death:"1456"},
+    {name:"Henry VII",birth:"1457",death:"1509"},
+    {name:"Elizabeth of York",birth:"1466",death:"1503"},
+    {name:"Arthur, Prince of Wales",birth:"1486",death:"1502"},
+    {name:"Margaret Tudor",birth:"1489",death:"1541"},
+    {name:"Mary Tudor, Queen of France",birth:"1496",death:"1533"},
+    {name:"Henry VIII",birth:"1491",death:"1547"},
+    {name:"Catherine of Aragon",birth:"1485",death:"1536"},
+    {name:"Anne Boleyn",birth:"1501",death:"1536"},
+    {name:"Jane Seymour",birth:"1508",death:"1537"},
+    {name:"Catherine Howard",birth:"1523",death:"1542"},
+    {name:"Edward VI",birth:"1537",death:"1553"},
+    {name:"Anne of Cleves",birth:"1515",death:"1557"},
+    {name:"Mary I",birth:"1516",death:"1558"},
+    {name:"Catherine Parr",birth:"1512",death:"1548"},
+    {name:"Elizabeth I",birth:"1533",death:"1603"}
+];
+
+let current = 0;
+let attempts = 0;
+
+function loadRound() {
+    const r = royals[current];
+
+    document.getElementById("birth").textContent = r.birth;
+    document.getElementById("death").textContent = r.death;
+
+    document.getElementById("round").textContent =
+        `ROYAL RECORD · ${String(current+1).padStart(2,"0")} / 17`;
+
+    document.getElementById("answer").value = "";
+    document.getElementById("answer").focus();
+    document.getElementById("message").textContent = "";
+
+    document.getElementById("count").textContent =
+        `${current} / 17`;
+
+    document.getElementById("fill").style.width =
+        `${current/17*100}%`;
+}
+
+function normalize(s) {
+    return s.toLowerCase()
+        .replace(/[.,']/g,"")
+        .replace(/\s+/g," ")
+        .trim();
+}
+
+function checkAnswer() {
+
+    const input = normalize(document.getElementById("answer").value);
+    const correct = normalize(royals[current].name);
+
+    if (!input) return;
+
+    if (input === correct) {
+
+        current++;
+        attempts++;
+
+        document.getElementById("message").style.color = "#d4b96e";
+        document.getElementById("message").textContent = "✦ THE CROWN REMEMBERS ✦";
+
+        document.getElementById("count").textContent =
+            `${current} / 17`;
+
+        document.getElementById("fill").style.width =
+            `${current/17*100}%`;
+
+        if (current === royals.length) {
+            setTimeout(unlock,800);
+        } else {
+            setTimeout(loadRound,800);
+        }
+
+    } else {
+
+        attempts++;
+
+        const execution = document.getElementById("execution");
+        execution.classList.remove("hidden");
+
+        setTimeout(() => {
+            execution.classList.add("hidden");
+            document.getElementById("answer").value = "";
+            document.getElementById("answer").focus();
+        },1400);
+
+    }
+}
+
+function unlock() {
+
+    document.getElementById("game").classList.add("hidden");
+
+    document.getElementById("treasure").classList.remove("hidden");
+
+    document.querySelector(".king").textContent = "👑";
+
+    document.querySelector(".subtitle").textContent =
+        "THE DYNASTY ENDS. THE SECRET REMAINS.";
+
+}
+
+document.getElementById("answer").addEventListener("keydown",e=>{
+    if(e.key === "Enter") checkAnswer();
+});
+
+loadRound();
+
+</script>
 </body>
 </html>
