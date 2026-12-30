@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff4d35">
+<title>That's What She Said — Happy New Year!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  :root{
+    --paper:#f5efdf; --ink:#171717; --red:#ff4d35; --yellow:#ffe45c;
+    --blue:#a9d9ff; --green:#b9ef9b; --white:#fffdf6;
+    --line:3px solid var(--ink); --shadow:7px 7px 0 var(--ink);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:auto;padding:22px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:var(--line);padding:8px 0 16px;font:500 12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+  .stamp{background:var(--yellow);border:2px solid var(--ink);padding:7px 10px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}
+  .hero{padding:56px 0 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+  .eyebrow{display:inline-block;background:var(--red);border:var(--line);padding:8px 12px;font:500 12px 'DM Mono',monospace;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--ink)}
+  h1{font:clamp(58px,10vw,126px)/.83 'Archivo Black',sans-serif;letter-spacing:-.075em;margin:26px 0 20px;text-transform:uppercase}
+  h1 span{display:block;color:var(--red);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+  .intro{font-size:18px;line-height:1.5;max-width:520px;font-weight:600}
+  .cta{display:inline-block;margin-top:18px;background:var(--yellow);border:var(--line);box-shadow:var(--shadow);padding:14px 20px;text-decoration:none;font-weight:700;text-transform:uppercase;transition:.15s}
+  .cta:hover{transform:translate(4px,4px);box-shadow:3px 3px 0 var(--ink)}
+  .portrait-card{background:var(--blue);border:var(--line);box-shadow:var(--shadow);padding:18px;transform:rotate(1.5deg);position:relative}
+  .portrait-card:before{content:'WORLD’S BEST BOSS';position:absolute;right:15px;top:-17px;background:var(--yellow);border:2px solid var(--ink);padding:7px 10px;font:500 10px 'DM Mono',monospace;transform:rotate(4deg)}
+  .ascii{white-space:pre;overflow:hidden;text-align:center;font:clamp(8px,1.15vw,13px)/1.08 'DM Mono',monospace;margin:10px auto 15px;letter-spacing:-.06em}
+  .portrait-caption{border-top:2px solid var(--ink);padding-top:10px;display:flex;justify-content:space-between;gap:10px;font:500 11px 'DM Mono',monospace;text-transform:uppercase}
+  .ticker{background:var(--ink);color:var(--yellow);padding:13px 0;overflow:hidden;border-top:var(--line);border-bottom:var(--line);font:500 14px 'DM Mono',monospace;white-space:nowrap}
+  .ticker span{display:inline-block;animation:marquee 22s linear infinite}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:64px 0 20px}
+  h2{font:clamp(34px,5vw,58px)/.9 'Archivo Black',sans-serif;letter-spacing:-.06em;margin:0;text-transform:uppercase}
+  .section-head p{font:11px 'DM Mono',monospace;text-transform:uppercase;max-width:180px;text-align:right}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{border:var(--line);box-shadow:var(--shadow);padding:20px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+  .card:nth-child(1){background:var(--yellow)} .card:nth-child(2){background:var(--red)} .card:nth-child(3){background:var(--green)}
+  .num{font:500 12px 'DM Mono',monospace}
+  .card h3{font:30px/1 'Archivo Black',sans-serif;letter-spacing:-.05em;margin:24px 0 8px;text-transform:uppercase}
+  .card p{margin:0;font-weight:600;line-height:1.45}
+  .quote{margin:66px 0;background:var(--white);border:var(--line);box-shadow:var(--shadow);padding:clamp(24px,5vw,52px);text-align:center}
+  .quote .big{font:clamp(32px,6vw,70px)/.95 'Archivo Black',sans-serif;letter-spacing:-.06em;text-transform:uppercase}
+  .quote small{display:block;margin-top:20px;font:500 11px 'DM Mono',monospace;text-transform:uppercase}
+  .resolution{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;margin:24px 0 70px}
+  .resolution-box{background:var(--blue);border:var(--line);box-shadow:var(--shadow);padding:24px}
+  .resolution-box h3{font:32px 'Archivo Black',sans-serif;text-transform:uppercase;margin:0 0 12px}
+  ul{padding-left:20px;margin:0;font-weight:600;line-height:1.9}
+  .signoff{background:var(--red);border:var(--line);box-shadow:var(--shadow);padding:25px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .signoff strong{font:clamp(28px,4vw,48px)/.95 'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.05em}
+  .signoff span{font:11px 'DM Mono',monospace;margin-top:14px}
+  footer{border-top:var(--line);padding:18px 0 28px;display:flex;justify-content:space-between;gap:12px;font:11px 'DM Mono',monospace;text-transform:uppercase}
+  .confetti{font-size:24px}
+  /* MICHAEL SCOTT: THE ANIMATION DEPARTMENT */
+  .hero{position:relative;overflow:visible}
+  .ascii{animation:michaelBob 2.8s ease-in-out infinite;transform-origin:50% 85%}
+  @keyframes michaelBob{0%,100%{transform:translateY(0) rotate(-1deg)}25%{transform:translateY(-9px) rotate(2deg)}50%{transform:translateY(0) rotate(-2deg)}75%{transform:translateY(-5px) rotate(1deg)}}
+  .portrait-card{animation:cardWiggle 5s ease-in-out infinite}
+  @keyframes cardWiggle{0%,90%,100%{transform:rotate(1.5deg)}93%{transform:rotate(-3deg) scale(1.02)}96%{transform:rotate(3deg)}}
+  .eyebrow{animation:badgePop 3s ease-in-out infinite}
+  @keyframes badgePop{0%,85%,100%{transform:rotate(-2deg) scale(1)}90%{transform:rotate(3deg) scale(1.1)}95%{transform:rotate(-4deg) scale(1)}}
+  h1 span{display:inline-block;animation:titleBounce 2.2s ease-in-out infinite}
+  @keyframes titleBounce{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-7px) rotate(-1deg)}70%{transform:translateY(1px) rotate(1deg)}}
+  .ticker span{animation:marquee 18s linear infinite}
+  .floating-word{position:absolute;z-index:5;font:900 clamp(18px,3vw,34px) 'Archivo Black',sans-serif;text-transform:uppercase;pointer-events:none;text-shadow:2px 2px 0 var(--paper);animation:wordFly 7s ease-in-out infinite}
+  .word-one{top:4%;right:3%;color:var(--red);transform:rotate(9deg)}
+  .word-two{bottom:2%;left:0;color:var(--ink);animation-delay:-3s;transform:rotate(-8deg)}
+  @keyframes wordFly{0%,100%{translate:0 0;rotate:0deg}25%{translate:12px -13px;rotate:5deg}50%{translate:-5px 8px;rotate:-4deg}75%{translate:8px -4px;rotate:3deg}}
+  .action-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 10px}
+  .action-tile{min-height:115px;border:var(--line);box-shadow:4px 4px 0 var(--ink);padding:12px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+  .action-tile:nth-child(1){background:var(--yellow)}.action-tile:nth-child(2){background:var(--blue)}.action-tile:nth-child(3){background:var(--red)}.action-tile:nth-child(4){background:var(--green)}
+  .action-tile b{font:clamp(19px,2.5vw,28px)/.9 'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.05em}
+  .action-tile small{font:10px 'DM Mono',monospace;text-transform:uppercase}
+  .dance{animation:dance 1.15s ease-in-out infinite;transform-origin:center bottom}
+  .finger{animation:finger 1.8s ease-in-out infinite}
+  .point{animation:point 1.4s ease-in-out infinite}
+  .confetti-icon{animation:confettiSpin 2.4s linear infinite}
+  @keyframes dance{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(10deg) translateY(-7px)}50%{transform:rotate(-12deg) translateY(0)}75%{transform:rotate(12deg) translateY(-5px)}}
+  @keyframes finger{0%,100%{transform:translateX(0) rotate(-5deg)}50%{transform:translateX(9px) rotate(8deg)}}
+  @keyframes point{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+  @keyframes confettiSpin{to{transform:rotate(360deg)}}
+  .burst{position:relative;isolation:isolate}
+  .burst:after{content:'✦  ✳  ★  ✦  ✳';position:absolute;left:50%;top:50%;width:max-content;z-index:-1;color:var(--red);font-size:20px;letter-spacing:12px;animation:burstOut 3s ease-out infinite}
+  @keyframes burstOut{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(2.4)}}
+  .quote .big{animation:quoteNudge 4s ease-in-out infinite}
+  @keyframes quoteNudge{0%,92%,100%{transform:rotate(0)}94%{transform:rotate(-1deg)}97%{transform:rotate(1deg)}}
+  .buddy-line{display:inline-block;margin:7px 0 0;background:var(--yellow);border:var(--line);box-shadow:4px 4px 0 var(--ink);padding:8px 13px;font:clamp(23px,4vw,42px)/1 'Archivo Black',sans-serif;transform:rotate(-3deg);animation:buddyPop 1.8s ease-in-out infinite}
+  @keyframes buddyPop{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(2deg) scale(1.08)}}
+  .party-button{display:inline-block;margin:18px 0 0 10px;padding:13px 16px;background:var(--red);color:var(--ink);border:var(--line);box-shadow:5px 5px 0 var(--ink);font:700 12px 'DM Mono',monospace;cursor:pointer;transition:.15s}
+  .party-button:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .confetti-piece{position:fixed;top:-20px;left:var(--x);z-index:99;width:var(--w);height:var(--h);background:var(--c);pointer-events:none;animation:confettiFall var(--d) linear forwards;transform:rotate(var(--r))}
+  @keyframes confettiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(900deg);opacity:.9}}
+  .firework{position:absolute;z-index:4;pointer-events:none;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--yellow);animation:firework 1.5s ease-out infinite}
+  .firework.f1{top:15%;left:48%;animation-delay:.2s}.firework.f2{top:58%;right:2%;animation-delay:.8s}.firework.f3{top:8%;right:28%;animation-delay:1.1s}
+  @keyframes firework{0%{box-shadow:0 0 0 0 var(--red),0 0 0 0 var(--yellow),0 0 0 0 var(--blue),0 0 0 0 var(--green);opacity:1}70%{box-shadow:0 -35px 0 2px var(--red),30px 0 0 2px var(--yellow),0 35px 0 2px var(--blue),-30px 0 0 2px var(--green);opacity:1}100%{box-shadow:0 -48px 0 0 var(--red),42px 0 0 0 var(--yellow),0 48px 0 0 var(--blue),-42px 0 0 0 var(--green);opacity:0}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+  @media(max-width:760px){
+    .wrap{padding:16px}.hero{grid-template-columns:1fr;padding-top:38px}.portrait-card{max-width:540px;margin:12px auto 0;width:100%}
+    .grid{grid-template-columns:1fr}.card{min-height:170px}.resolution{grid-template-columns:1fr}
+    .section-head{align-items:start;flex-direction:column}.section-head p{text-align:left}
+    footer{flex-direction:column}.ascii{font-size:clamp(7px,2vw,11px)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar"><div> DUNDER MIFFLIN // SCRANTON, PA</div><div class="stamp">A VERY MICHAEL NEW YEAR</div><div>VOL. 2027 · ISSUE 001</div></nav>
+  <main>
+    <section class="hero">
+      <div class="floating-word word-one">THAT'S WHAT SHE SAID!</div>
+      <div class="floating-word word-two">BOSS MODE: ON</div>
+      <i class="firework f1"></i><i class="firework f2"></i><i class="firework f3"></i>
+      <div>
+        <div class="eyebrow">A BIG, LOUD, MICHAEL SCOTT-SIZED NEW YEAR MESSAGE</div>
+        <h1>HAPPY<br><span>NEW YEAR!</span></h1>
+        <p class="buddy-line">BUDDY!!! 🎉</p>
+        <p class="intro">HAPPY NEW YEAR, BUDDY! Here’s to ridiculous laughs, big dreams, unforgettable memories, and a year so good that even corporate can’t ruin it. You deserve the absolute best. Now go make some noise!</p>
+        <a class="cta" href="#resolutions">LET’S MAKE 2027 LEGENDARY →</a> <button class="party-button" id="partyButton" type="button">UNLEASH THE CONFETTI ✨</button>
+      </div>
+      <div class="portrait-card">
+<pre class="ascii">
+              .-""""""""-.
+           .-'            '-.
+         .'    .-""""""-.    '.
+        /     /  _    _  \     \
+       ;     |  (o)  (o)  |     ;
+       |     |     __     |     |
+       ;      \  .____.  /      ;
+        \      '._    _.'      /
+         '.        ""        .'
+           '-.            .-'
+              /  .----.  \
+             /  /      \  \
+            /__/        \__\
+              |  DUNDER  |
+              |  MIFFLIN  |
+              |__________|
+</pre>
+        <div class="portrait-caption"><span>MICHAEL G. SCOTT</span><span>WORLD'S BEST BOSS*</span></div>
+      </div>
+    </section>
+</div>
+<div class="ticker"><span>HAPPY NEW YEAR, BUDDY!!! ★ 2027 IS OUR YEAR ★ THAT'S WHAT SHE SAID ★ MORE LAUGHS, MORE MEMORIES, MORE MAGIC ★ I DECLARE... A FANTASTIC 2027! ★ BEARS. BEETS. NEW YEAR. ★ HAPPY NEW YEAR, BUDDY!!! ★ 2027 IS OUR YEAR ★ THAT'S WHAT SHE SAID ★ MORE LAUGHS, MORE MEMORIES, MORE MAGIC ★ I DECLARE... A FANTASTIC 2027! ★ BEARS. BEETS. NEW YEAR. ★ </span></div>
+<div class="wrap">
+    <section class="action-strip" aria-label="Michael Scott signature moves">
+      <div class="action-tile"><b class="dance">THE<br>DANCE</b><small>01 / Celebration protocol</small></div>
+      <div class="action-tile"><b class="finger">👉👉<br>FINGER GUNS</b><small>02 / Maximum confidence</small></div>
+      <div class="action-tile"><b class="point">LOOK<br>AT THIS!</b><small>03 / Dramatic pointing</small></div>
+      <div class="action-tile burst"><b class="confetti-icon">✳ PARTY ✳</b><small>04 / Confetti department</small></div>
+    </section>
+    <section>
+      <div class="section-head"><h2>New year.<br>Big energy.</h2><p>Michael Scott’s totally unofficial guide to having the best year ever</p></div>
+      <div class="grid">
+        <article class="card"><span class="num">01 / CONFIDENCE</span><div><h3>Believe<br>in yourself.</h3><p>Because sometimes you just have to be your own biggest fan. Be the boss of your own life.</p></div></article>
+        <article class="card"><span class="num">02 / AMBITION</span><div><h3>Dream<br>huge.</h3><p>Don't settle for ordinary. Unless ordinary is your thing. In which case, be extraordinary at it.</p></div></article>
+        <article class="card"><span class="num">03 / FRIENDSHIP</span><div><h3>Keep your<br>people close.</h3><p>Work friends are the people you spend your whole life with. Choose your team wisely.</p></div></article>
+      </div>
+    </section>
+    <section class="quote">
+      <div class="confetti">✳ ✦ ✳</div>
+      <div class="big">“I am ready to face any challenges that might be foolish enough to face me.”</div>
+      <small>— Michael Scott · Probably entering 2027</small>
+    </section>
+    <section id="resolutions">
+      <div class="section-head"><h2>Make it<br>legendary.</h2><p>Your 2027 starts right here. No permission from corporate required.</p></div>
+      <div class="resolution">
+        <div class="resolution-box">
+          <h3>Dear 2027,</h3>
+          <ul>
+            <li>Say yes to new adventures.</li>
+            <li>Laugh until your stomach hurts.</li>
+            <li>Make time for your favourite people.</li>
+            <li>Be brave enough to chase the big dream.</li>
+            <li>Collect moments, not regrets.</li>
+          </ul>
+        </div>
+        <div class="signoff">
+          <strong>“THE BEST IS YET TO COME, BUDDY!”</strong>
+          <span>YOUR REGIONAL MANAGER BELIEVES IN YOU. GO GET IT.</span>
+        </div>
+      </div>
+    </section>
+    <footer><span>DUNDER MIFFLIN PAPER COMPANY</span><span>HAPPY NEW YEAR, BUDDY. YOU’VE GOT THIS.</span><span>© 2027 · REGIONAL MANAGER'S OFFICE</span></footer>
+</div>
+<script>
+(() => {
+  const button = document.getElementById('partyButton');
+  const colours = ['#ff4d35','#ffe45c','#a9d9ff','#b9ef9b','#171717','#fffdf6'];
+  function celebrate(){
+    for(let i=0;i<115;i++){
+      const piece=document.createElement('i'); piece.className='confetti-piece';
+      piece.style.setProperty('--x',Math.random()*100+'vw');
+      piece.style.setProperty('--w',(5+Math.random()*8)+'px');
+      piece.style.setProperty('--h',(8+Math.random()*12)+'px');
+      piece.style.setProperty('--c',colours[Math.floor(Math.random()*colours.length)]);
+      piece.style.setProperty('--d',(2.2+Math.random()*3.2)+'s');
+      piece.style.setProperty('--r',Math.random()*180+'deg');
+      piece.style.setProperty('--drift',(Math.random()*240-120)+'px');
+      document.body.appendChild(piece); setTimeout(()=>piece.remove(),5700);
+    }
+  }
+  button?.addEventListener('click',celebrate);
+  setTimeout(celebrate,450);
+})();
+</script>
+</body>
+</html>
